@@ -407,16 +407,6 @@
     }
     @keyframes fadeUpDown { 0%,100%{opacity:0.5;transform:translateY(0)} 50%{opacity:1;transform:translateY(-3px)} }
 
-    /* upload label */
-    .photo-upload-label {
-      font-family: 'Space Mono', monospace; font-size: 0.6rem;
-      color: var(--muted); text-align: center; cursor: pointer;
-      border: 1px dashed var(--border); border-radius: 6px; padding: 0.4rem 0.9rem;
-      transition: border-color 0.2s, color 0.2s;
-      display: flex; align-items: center; gap: 0.4rem;
-    }
-    .photo-upload-label:hover { border-color: var(--cyan); color: var(--cyan); }
-
     /* ══════════════════════════════════════
        SECTIONS
     ══════════════════════════════════════ */
@@ -717,11 +707,6 @@
         </div><!-- id-card-scene -->
       </div><!-- orbit-wrap -->
 
-      <!-- Upload photo label -->
-      <label class="photo-upload-label" for="photoUpload">
-        📷 Change photo
-      </label>
-      <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="loadPhoto(event)"/>
       <div class="flip-hint">↩ Tap card to flip</div>
     </div>
   </div><!-- hero-layout -->
@@ -1049,23 +1034,6 @@ idCard.addEventListener('mouseleave', () => {
   idCard.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
   idCard.style.transition = 'transform 0.55s cubic-bezier(.34,1.56,.64,1)';
 });
-
-/* ══════════════════════════════════════
-   PHOTO UPLOAD
-══════════════════════════════════════ */
-function loadPhoto(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = document.getElementById('photoImg');
-    const ph  = document.getElementById('photoPlaceholder');
-    img.src = ev.target.result;
-    img.style.display = 'block';
-    ph.style.display  = 'none';
-  };
-  reader.readAsDataURL(file);
-}
 
 /* ══════════════════════════════════════
    CV DOWNLOAD
